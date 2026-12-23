@@ -9,7 +9,7 @@
 .scene .beam{animation:beamy 2.4s ease-in-out infinite}@keyframes beamy{50%{opacity:.6}}
 .board{position:absolute;left:16px;top:16px;max-width:calc(100% - 32px);padding:10px 14px;border-radius:8px;background:#020A05;border:1px solid #2C5A3A;font:700 13px/1.3 "JetBrains Mono",monospace;color:#D3F26F;text-shadow:0 0 8px rgba(211,242,111,.6);white-space:nowrap}
 .board i{font-style:normal;display:inline-block}
-.tk{overflow:hidden}.tk>div:first-child::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:26%;background:rgba(255,255,255,.2);transform:skewX(-18deg);animation:shineX 4.5s ease-in-out infinite;pointer-events:none}
+.tk{overflow:hidden;overflow:clip}.tk>div:first-child::after{content:"";position:absolute;inset:0 auto 0 -40%;width:26%;background:rgba(255,255,255,.2);transform:skewX(-18deg);animation:shineX 4.5s ease-in-out infinite;pointer-events:none}
 @keyframes shineX{55%,100%{left:125%}}
 .tk a{transition:transform .15s}.tk a:active{transform:scale(.96)}
 .left{flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
