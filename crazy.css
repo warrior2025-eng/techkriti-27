@@ -1,0 +1,27 @@
+/* fusion opening: two atoms meet, then the name bursts out */
+.intro .atom{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#D3F26F 42%,#0B7A4B)}
+.intro .atom.a{animation:hitL .55s cubic-bezier(.7,0,1,.6) both}.intro .atom.b{animation:hitR .55s cubic-bezier(.7,0,1,.6) both}
+@keyframes hitL{from{transform:translateX(-62vw) scale(.6)}96%{opacity:1}to{transform:none;opacity:0}}@keyframes hitR{from{transform:translateX(62vw) scale(.6)}96%{opacity:1}to{transform:none;opacity:0}}
+.intro .boom,.boomring{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;border:5px solid #D3F26F;opacity:0;animation:boom .9s .5s cubic-bezier(.1,.7,.3,1) both}.intro .boom.two{border-color:#1FA365;animation-delay:.6s}
+@keyframes boom{0%{transform:scale(.1);opacity:1}100%{transform:scale(13);opacity:0}}
+/* tap ripples and the pointer comet */
+.ripple{position:fixed;z-index:6;width:60px;height:60px;margin:-30px;border-radius:50%;border:3px solid #D3F26F;pointer-events:none}
+.comet{position:fixed;left:0;top:0;z-index:55;width:12px;height:12px;margin:-6px;border-radius:50%;background:#D3F26F;pointer-events:none;will-change:transform}
+/* reactor */
+.lab{margin-top:15vh;padding:26px 18px 30px;border:1px solid rgba(132,204,22,.3);border-radius:22px;background:rgba(3,18,9,.82);text-align:center;color:#E8F5E4}
+.lab h2{margin:0;font:800 30px/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.02em;color:#fff}.lab>p{margin:8px auto 0;max-width:460px;font-size:16px;line-height:1.5}
+.core{position:relative;width:min(300px,76vw);aspect-ratio:1;margin:26px auto 18px;perspective:800px}
+.core .rg{position:absolute;inset:0;border-radius:50%;border:3px solid #1FA365;animation:rgA 7s linear infinite}.core .rg::after{content:"";position:absolute;left:50%;top:-9px;width:15px;height:15px;margin-left:-8px;border-radius:50%;background:#D3F26F}
+.core .rg:nth-child(2){inset:7%;border-color:#D3F26F;animation-name:rgB;animation-duration:5.5s}.core .rg:nth-child(3){inset:14%;border-color:#0B7A4B;animation-name:rgC;animation-duration:4.4s}
+@keyframes rgA{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}@keyframes rgB{from{transform:rotateY(66deg) rotateZ(0)}to{transform:rotateY(66deg) rotateZ(-360deg)}}@keyframes rgC{from{transform:rotate(45deg) rotateX(64deg) rotateZ(0)}to{transform:rotate(45deg) rotateX(64deg) rotateZ(360deg)}}
+.core button{position:absolute;inset:27%;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 38% 34%,#F7FFD9,#BFE85A 46%,#0B7A4B);color:#062E22;font:800 19px/1.15 Manrope,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .2s}
+.core button:focus-visible{outline:3px solid #fff;outline-offset:5px}.core svg{position:absolute;inset:20%;width:60%;height:60%;transform:rotate(-90deg);pointer-events:none}.core circle{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:301.6}
+.core .boomring{z-index:3;pointer-events:none;animation:none}
+.lab .say{min-height:1.3em;margin:0;font:800 clamp(24px,7vw,44px)/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:#D3F26F}.lab .say s{display:inline-block;text-decoration:none}
+/* game */
+.game canvas{display:block;width:100%;height:250px;margin-top:16px;border-radius:16px;background:#04150D;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;outline-offset:3px}
+.game canvas:focus-visible{outline:3px solid #fff}.game .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:14px}
+.game .row button,.game .row a{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;border-radius:13px;background:#BFE85A;color:#062E22;font:800 16px/1.2 Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}.game .row a{background:#0B7A4B;color:#fff}.game .row a[hidden]{display:none}
+.game .nums{display:flex;justify-content:center;gap:34px;margin-top:14px;font-size:14px;color:#CFE6D2}.game .nums b{display:block;font:800 30px/1.1 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+@media(min-width:1100px){.play{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:40px}.play .lab{margin-top:0;padding:30px 28px}.game canvas{height:330px}}
+.lite .comet{display:none}
