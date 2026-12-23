@@ -73,5 +73,8 @@
     const ol = document.createElement("ol"); ["Copy the UPI ID", "Open your UPI app and paste it", "Pay ₹3,600 to Pranjal Srivastav"].forEach((t) => { const l = document.createElement("li"); l.textContent = t; ol.append(l); }); b.after(ol); }
   const btns = document.querySelectorAll('.paynow, .tk a[href^="upi:"]');
   if (phone) btns.forEach((a) => { a.href = q(".go-upi").href; }); else btns.forEach((a) => { a.href = "#payment"; });
+  // the Claude viewer blocks app links, so there the pay buttons open the same page on its own website, where they work
+  if (framed) { btns.forEach((a) => { a.href = "https://warrior2025-eng.github.io/techkriti-27/#pay"; a.target = "_blank"; a.rel = "noopener noreferrer"; }); return; }
+  if (location.hash === "#pay") open(3600);
   btns.forEach((a) => a.addEventListener("click", (e) => { if (!phone) e.preventDefault(); open(3600); if (phone) watch(); }));
 })();
