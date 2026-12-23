@@ -1,32 +1,18 @@
-// reactor, train game, tap ripples, pointer comet. Loops run only while they are needed.
+// train game, tap ripples, pointer comet. Loops run only while they are needed.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, $ = (s) => document.querySelector(s), root = document.documentElement;
   const anchor = $(".movie"); if (!anchor) return;
   const box = document.createElement("div"); box.className = "play";
-  box.innerHTML = `<section class="lab reactor"><h2>Start the reactor</h2><p>Press and hold the core until it is full.</p>
-    <div class="core"><div class="rg"></div><div class="rg"></div><div class="rg"></div><button type="button" aria-label="Hold to ignite the reactor">Hold to<br>ignite</button><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg></div><p class="say" role="status"></p></section>
+  box.innerHTML = `<section class="lab reactor" id="reactor"><h2>Light a star</h2><p>Hold to heat, let go to cool. Keep the white dot inside the bright band. Too hot and it shuts down.</p>
+    <ol class="stg"><li>Spark</li><li>Plasma</li><li>Star</li></ol>
+    <div class="core"><canvas aria-hidden="true"></canvas><button type="button" aria-describedby="r-say">Hold to<br>start</button></div>
+    <div class="pw"><i></i></div><p class="say" id="r-say" role="status">Three stages. Can you reach the star?</p>
+    <div class="nums"><div><b id="r-now">0.0</b>Seconds</div><div><b id="r-best">-</b>Your best</div></div><div class="row"><a id="r-share" href="#reactor" hidden target="_blank" rel="noopener noreferrer">Challenge on WhatsApp</a></div></section>
     <section class="lab game"><h2>Syndicate Express</h2><p>Tap to switch tracks. Catch the atoms, miss the barriers.</p><canvas tabindex="0" role="img" aria-label="Train game. Press space to switch tracks."></canvas>
     <div class="nums"><div><b id="g-now">0</b>Score</div><div><b id="g-best">0</b>Your best</div></div><div class="row"><button type="button" id="g-go">Start the train</button><a id="g-share" hidden target="_blank" rel="noopener noreferrer">Challenge on WhatsApp</a></div></section>`;
   anchor.after(box);
   const ring = (host, x, y, cls, scale, ms) => { const r = document.createElement("div"); r.className = cls; r.setAttribute("aria-hidden", "true"); if (x != null) { r.style.left = x + "px"; r.style.top = y + "px"; } host.append(r);
     r.animate([{ transform: "scale(.1)", opacity: 1 }, { transform: `scale(${scale})`, opacity: 0 }], { duration: ms, easing: "cubic-bezier(.1,.7,.3,1)" }).onfinish = () => r.remove(); };
-
-  // ---- reactor ----
-  const core = $(".core"), btn = $(".core button"), arc = $(".core circle"), say = $(".reactor .say"); let charge = 0, hold = false, busy = false, last = 0, spin = [];
-  const rate = (v) => { if (!spin.length) spin = [...core.querySelectorAll(".rg")].flatMap((r) => r.getAnimations()); spin.forEach((a) => { a.playbackRate = v; }); };
-  const ignite = () => { charge = 0; hold = false; arc.style.strokeDashoffset = 301.6; btn.style.transform = "";
-    if (!still) { for (let i = 0; i < 3; i++) setTimeout(() => ring(core, null, null, "boomring", 5 + i * 2, 1100), i * 150);
-      for (let i = 0; i < 34; i++) { const s = document.createElement("div"), a = Math.random() * 6.283, d = 110 + Math.random() * 190; s.className = "spark"; s.style.cssText = `position:absolute;left:50%;top:50%;background:${["#D3F26F", "#fff", "#1FA365"][i % 3]}`; core.append(s);
-        s.animate([{ transform: "scale(1.4)" }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(500deg) scale(0)` }], { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.1,.7,.3,1)" }).onfinish = () => s.remove(); }
-      rate(5); setTimeout(() => rate(1), 3500); }
-    say.replaceChildren(); [..."Syndicate online"].forEach((c, i) => { if (c === " ") { say.append(" "); return; } const s = document.createElement("s"); s.textContent = c; say.append(s); if (!still) s.animate([{ transform: "translateY(60px) scale(2.4) rotate(30deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, delay: i * 40, fill: "backwards", easing: "cubic-bezier(.2,1.4,.4,1)" }); });
-    btn.innerHTML = "Again"; };
-  const tick = (t) => { const dt = Math.min(50, t - last); last = t; charge = Math.max(0, Math.min(1, charge + (hold ? dt / 1500 : -dt / 700))); arc.style.strokeDashoffset = 301.6 * (1 - charge);
-    if (!still) { btn.style.transform = `scale(${1 + charge * .22}) translate(${(Math.random() - .5) * charge * 7}px,${(Math.random() - .5) * charge * 7}px)`; rate(1 + charge * 4); }
-    if (charge >= 1) { busy = false; ignite(); return; } if (hold || charge > 0) requestAnimationFrame(tick); else { busy = false; btn.style.transform = ""; if (!still) rate(1); } };
-  const press = () => { hold = true; if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(tick); } }, drop = () => { hold = false; };
-  btn.addEventListener("pointerdown", press); ["pointerup", "pointercancel", "pointerleave", "blur"].forEach((n) => btn.addEventListener(n, drop)); btn.addEventListener("contextmenu", (e) => e.preventDefault());
-  btn.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) press(); } }); btn.addEventListener("keyup", drop);
 
   // ---- train game ----
   const cv = $(".game canvas"), g = cv.getContext("2d"), nowEl = $("#g-now"), bestEl = $("#g-best"), go = $("#g-go"), share = $("#g-share"); let W = 0, H = 0, k = 1, on = false, best = 0, S = null, seen = false;

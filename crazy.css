@@ -10,13 +10,6 @@
 /* reactor */
 .lab{margin-top:15vh;padding:26px 18px 30px;border:1px solid rgba(132,204,22,.3);border-radius:22px;background:rgba(3,18,9,.82);text-align:center;color:#E8F5E4}
 .lab h2{margin:0;font:800 30px/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.02em;color:#fff}.lab>p{margin:8px auto 0;max-width:460px;font-size:16px;line-height:1.5}
-.core{position:relative;width:min(300px,76vw);aspect-ratio:1;margin:26px auto 18px;perspective:800px}
-.core .rg{position:absolute;inset:0;border-radius:50%;border:3px solid #1FA365;animation:rgA 7s linear infinite}.core .rg::after{content:"";position:absolute;left:50%;top:-9px;width:15px;height:15px;margin-left:-8px;border-radius:50%;background:#D3F26F}
-.core .rg:nth-child(2){inset:7%;border-color:#D3F26F;animation-name:rgB;animation-duration:5.5s}.core .rg:nth-child(3){inset:14%;border-color:#0B7A4B;animation-name:rgC;animation-duration:4.4s}
-@keyframes rgA{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}@keyframes rgB{from{transform:rotateY(66deg) rotateZ(0)}to{transform:rotateY(66deg) rotateZ(-360deg)}}@keyframes rgC{from{transform:rotate(45deg) rotateX(64deg) rotateZ(0)}to{transform:rotate(45deg) rotateX(64deg) rotateZ(360deg)}}
-.core button{position:absolute;inset:27%;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 38% 34%,#F7FFD9,#BFE85A 46%,#0B7A4B);color:#062E22;font:800 19px/1.15 Manrope,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .2s}
-.core button:focus-visible{outline:3px solid #fff;outline-offset:5px}.core svg{position:absolute;inset:20%;width:60%;height:60%;transform:rotate(-90deg);pointer-events:none}.core circle{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:301.6}
-.core .boomring{z-index:3;pointer-events:none;animation:none}
 .lab .say{min-height:1.3em;margin:0;font:800 clamp(24px,7vw,44px)/1.15 Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:#D3F26F}.lab .say s{display:inline-block;text-decoration:none}
 /* game */
 .game canvas{display:block;width:100%;height:250px;margin-top:16px;border-radius:16px;background:#04150D;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;outline-offset:3px}
