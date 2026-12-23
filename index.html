@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Techkriti&#39;27 trip RSVP</title>
-<meta name="claude:search" content="A crew page for a student team trip to Techkriti'27 at IIT Kanpur, in a green storm theme with a countdown, trip dates, a payment summary with the balance due per member, and a fun boarding pass made on the visitor's own device.">
+<meta name="claude:search" content="A crew page for a student team trip to Techkriti'27 at IIT Kanpur, with the Techkriti'25 aftermovie playing as a full-page background, a green theme, a countdown, trip dates, a payment summary with the balance due per member, and a fun boarding pass made on the visitor's own device.">
 <link rel="icon" href="logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -350,36 +350,10 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
       cx.strokeStyle = `rgba(${s.z < .3 ? "217,249,157" : "187,247,208"},${1 - s.z})`; cx.lineWidth = (1 - s.z) * 2.2;
       cx.beginPath(); cx.moveTo(px, py); cx.lineTo(x, y); cx.stroke();
     }
-    boost += (1 - boost) * 0.03; if (!reduce) requestAnimationFrame(frame);
+    boost += (1 - boost) * 0.03;
   }
   frame();
 
-  // ===== war storm: rain, lightning, distant blasts =====
-  (() => {
-    const c = $("storm"), g = c.getContext("2d"); let w, h; const fit = () => { w = c.width = innerWidth; h = c.height = innerHeight; }; fit(); addEventListener("resize", fit);
-    const drops = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), v: .6 + Math.random() * .8, l: 10 + Math.random() * 18 }));
-    let bolt = null, flash = 0, nextBolt = performance.now() + 2500, blasts = [];
-    const makeBolt = () => { const pts = [[w * (.15 + Math.random() * .7), 0]]; let [x, y] = pts[0]; const end = h * (.55 + Math.random() * .25);
-      while (y < end) { x += (Math.random() - .5) * 60; y += 18 + Math.random() * 30; pts.push([x, y]); }
-      const br = []; for (let i = 2; i < pts.length - 2; i += 3) if (Math.random() < .6) { let [bx, by] = pts[i]; const b = [[bx, by]]; for (let k = 0; k < 4; k++) { bx += (Math.random() - .3) * 50; by += 15 + Math.random() * 20; b.push([bx, by]); } br.push(b); }
-      return { pts, br, life: 1 }; };
-    const line = (p, wd, col) => { g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
-    function draw(t) {
-      g.clearRect(0, 0, w, h);
-      if (t > nextBolt) { bolt = makeBolt(); flash = 1; nextBolt = t + 3500 + Math.random() * 5500; }
-      if (Math.random() < .012) blasts.push({ x: Math.random() * w, r: 0, a: 1 });
-      blasts = blasts.filter((b) => b.a > 0); for (const b of blasts) { b.r += 3; b.a -= .02; const gr = g.createRadialGradient(b.x, h * .84, 0, b.x, h * .84, 40 + b.r * 2);
-        gr.addColorStop(0, `rgba(217,249,157,${b.a * .55})`); gr.addColorStop(.4, `rgba(132,204,22,${b.a * .25})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(b.x - 200, h * .84 - 200, 400, 400); }
-      if (flash > 0) { g.fillStyle = `rgba(190,242,100,${flash * .22})`; g.fillRect(0, 0, w, h); flash -= .04; }
-      if (bolt && bolt.life > 0) { g.save(); g.shadowColor = "#BEF264"; g.shadowBlur = 25; const a = bolt.life > .7 || Math.random() > .3 ? bolt.life : bolt.life * .3;
-        line(bolt.pts, 4, `rgba(236,252,203,${a})`); bolt.br.forEach((b) => line(b, 1.6, `rgba(190,242,100,${a * .8})`)); g.restore(); bolt.life -= .035; }
-      g.strokeStyle = "rgba(187,247,208,.28)"; g.lineWidth = 1.2; g.beginPath();
-      for (const d of drops) { const x = d.x * w, y = d.y * h; g.moveTo(x, y); g.lineTo(x - d.l * .35, y + d.l); d.y += d.v * .02; d.x -= d.v * .004; if (d.y > 1) { d.y = -.05; d.x = Math.random() * 1.1; } }
-      g.stroke();
-      if (!reduce) requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
-  })();
   // countdown
   const dep = new Date("2027-01-27T00:00:00+05:30").getTime(), d0 = Math.max(1, Math.ceil((dep - Date.now()) / 864e5)), last = {};
   const put = (id, v, frac) => { const p = String(v).padStart(2, "0"), b = $(id);
@@ -532,5 +506,7 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
 }
 </script>
 <link rel="stylesheet" href="cool.css">
+<link rel="stylesheet" href="bg.css">
 <script src="cool.js"></script>
+<script src="bg.js"></script>
 </body></html>
