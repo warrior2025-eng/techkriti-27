@@ -51,7 +51,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand span{font-weight:500;opacity:.6}
 .top a{color:var(--c);font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-decoration:none;border:1px solid rgba(132,204,22,.5);padding:8px 12px;border-radius:999px}
 </style>
-<header class="top"><div class="brand"><img src="logo-mark.png" alt="" width="34" height="34" style="border-radius:50%">FusionX <span>· OriginX</span></div></header>
+<header class="top"><div class="brand"><img src="logo-mark.png" alt="" width="34" height="34" style="border-radius:50%">FusionX <span>Syndicate</span></div></header>
 
 <main id="rsvp">
 <style>
@@ -109,7 +109,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
       <animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto"><mpath href="#rp"/></animateMotion></g>
   </svg>
   <div class="hl">
-  <p class="kicker">OriginX team visit</p>
+  <p class="kicker">FusionX Syndicate team visit</p>
   <p class="doom">☢ DOOMSDAY PROTOCOL</p>
   <h1 class="title">Let's explore <b>Techkriti'27</b></h1>
   <p class="lede">One of Asia's largest technical and entrepreneurial festivals. New technologies, robotics, startups, exciting competitions, and a trip we spend together as a team.</p>
@@ -293,7 +293,7 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
   <div class="bar"><i id="barFill"></i></div>
   <div class="step fields" data-step="0">
     <h2>Who's on board?</h2>
-    <div class="mini" aria-hidden="true"><div>PASSENGER<b id="mini-n">Your name here</b></div><div style="text-align:right">SEAT<b id="mini-s">OX-??</b></div></div>
+    <div class="mini" aria-hidden="true"><div>PASSENGER<b id="mini-n">Your name here</b></div><div style="text-align:right">SEAT<b id="mini-s">FS-??</b></div></div>
     <label>Full name<input id="f-name" name="name" autocomplete="name" maxlength="80"><span class="err hide" data-err="name"></span><span class="ok-tick hide" id="ok-name">✓ Looks good</span></label>
   </div>
   <div class="step fields hide" data-step="1">
@@ -329,7 +329,7 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
 </main>
 
 
-<p style="text-align:center;font-size:13px;opacity:.5;margin-top:22px">Posted by Aditya Dubey, Head of Execution · FusionX</p>
+<footer class="credit"><p><b>FusionX Syndicate</b></p><p><span>Crew Captains</span>Pranjal Srivastav, Anshika Dwivedi, Aditya Dubey</p><p class="by">Created by <b>Pranjal Srivastav</b>, Founder</p></footer>
 </div>
 
 <script>
@@ -466,19 +466,19 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
     if (stage === 0) return tip(TIPS[0]);
     if (stage === 1) { const n = one($("f-name").value), okN = n.length >= 2;
       $("ok-name").classList.toggle("hide", !okN);
-      $("mini-n").textContent = okN ? n : "Your name here"; $("mini-s").textContent = okN ? seatFor(n) : "OX-??";
+      $("mini-n").textContent = okN ? n : "Your name here"; $("mini-s").textContent = okN ? seatFor(n) : "FS-??";
       return tip(okN ? TIPS.nameOk : TIPS.name); }
     if (stage === 2) return tip(picked.size ? TIPS.picks(picked.size) : TIPS[2]);
     tip(TIPS[stage]);
   }
   form.addEventListener("input", guide); form.addEventListener("click", () => setTimeout(guide));
   $("makePass").onclick = () => { if (!ok()) { step = 0; paint(); return; } showPass({ name: one($("f-name").value), interests: INTERESTS.filter((i) => picked.has(i)) }); };
-  const seatFor = (ph) => { let h = 0; for (const c of ph) h = (h * 31 + c.charCodeAt(0)) % 9973; return `OX-${(h % 89) + 10}${"ABCDEF"[h % 6]}`; };
+  const seatFor = (ph) => { let h = 0; for (const c of ph) h = (h * 31 + c.charCodeAt(0)) % 9973; return `FS-${(h % 89) + 10}${"ABCDEF"[h % 6]}`; };
   function showPass(r) {
     boost = 20; $("rsvp").classList.add("hide"); $("passView").classList.remove("hide"); track(4); tip(TIPS[4]); $("passView").prepend($("track"), document.querySelector(".guide"));
     const p = el("div", "pass");
     const top = el("div", "ptop"); top.append(el("span", "", "BOARDING PASS"), el("span", "", "TECHKRITI'27"));
-    const route = el("div", "proute"); const a = el("div"); a.append(el("small", "", "From"), el("b", "", "ORIGINX"));
+    const route = el("div", "proute"); const a = el("div"); a.append(el("small", "", "From"), el("b", "", "SYNDICATE"));
     const z = el("div", "r"); z.append(el("small", "", "To"), el("b", "", "IIT KANPUR")); const pl = el("span", "plane", "✈"); let taps = 0; pl.onclick = () => { if (++taps === 5) { taps = 0; pl.classList.add("roll"); boost = 30; toast("🛩️ Barrel roll! You found the secret."); setTimeout(() => pl.classList.remove("roll"), 900); } }; route.append(a, pl, z);
     const grid = el("div", "pgrid");
     [["Passenger", r.name], ["Seat", seatFor(r.name)], ["Arrive", "27 Jan 2027"], ["Return", "1 Feb 2027"], ["Amount", "₹3,600"], ["UPI ref", document.body.dataset.ref || "-"]].forEach(([k, v]) => { const d = el("div"); d.append(el("small", "", k), el("b", "", v)); grid.append(d); });
@@ -510,8 +510,8 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
 </script>
 <link rel="stylesheet" href="cool.css?v=6">
 <link rel="stylesheet" href="bg.css?v=8">
-<link rel="stylesheet" href="fx.css?v=9">
+<link rel="stylesheet" href="fx.css?v=10">
 <script src="cool.js?v=6"></script>
-<script src="fx.js?v=8"></script>
-<script src="bg.js?v=8"></script>
+<script src="fx.js?v=10"></script>
+<script src="bg.js?v=10"></script>
 </body></html>

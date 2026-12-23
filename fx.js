@@ -3,7 +3,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const make = (tag, cls, html) => { const e = document.createElement(tag); e.className = cls; e.setAttribute("aria-hidden", "true"); if (html) e.innerHTML = html; return e; };
   // crossing bands under the first section
-  const line = "TECHKRITI'27 &nbsp; IIT KANPUR &nbsp; 28 TO 31 JAN &nbsp; 14 MEMBERS &nbsp; ONE CREW &nbsp; ".repeat(4);
+  const line = "TECHKRITI'27 &nbsp; IIT KANPUR &nbsp; 28 TO 31 JAN &nbsp; 14 MEMBERS &nbsp; FUSIONX SYNDICATE &nbsp; ".repeat(4);
   $(".hero").after(make("div", "bands", `<div><span>${line}${line}</span></div><div><span>${line}${line}</span></div>`));
   if (still) return;
   const later = []; let begun = false; const begin = () => { if (!begun) { begun = true; later.forEach((f) => f()); } }, onBegin = (f) => { begun ? f() : later.push(f); };

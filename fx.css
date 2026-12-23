@@ -59,3 +59,9 @@
 .sum{background:rgba(3,18,9,.5)}.sum h2,.sum>h3,.fl,.led,.who{text-shadow:0 1px 6px #000,0 0 2px #000}.led small,.who small{color:#D5E8D0}.led div,.who{border-top-color:rgba(232,236,244,.34)}
 .movie{background:rgba(3,18,9,.62);margin-top:15vh}.wrap{padding-bottom:22vh}}
 @media(max-width:719px){.hero .hl{margin-left:-18px;margin-right:-18px;padding:46px 18px 18px;background:linear-gradient(transparent,rgba(1,14,7,.5) 34%,rgba(1,14,7,.56) 86%,transparent)}}
+.credit{margin:44px auto 0;max-width:620px;padding:22px 18px;border-radius:18px;background:rgba(2,16,8,.8);text-align:center;font-size:15.5px;line-height:1.6;color:#E8F5E4}
+.credit p{margin:0}.credit p+p{margin-top:8px}.credit p:first-child b{font-size:22px;font-weight:800;color:#D3F26F}.credit span{display:block;font-size:13.5px;color:#A9C6B1}.credit .by{padding-top:10px;border-top:1px solid rgba(232,236,244,.18)}
+.film-btn{width:48px;height:48px;touch-action:manipulation}.snd{bottom:calc(70px + env(safe-area-inset-bottom))}.snd span{right:56px;pointer-events:none}
+.snd path{fill:#D3F26F}.snd .a,.snd .b{fill:none;stroke:#D3F26F;stroke-width:1.9}.snd .b,.snd.isoff .a{display:none}.snd.isoff .b{display:block}
+.snd:not(.isoff) span{animation:fadelabel .4s 2.2s forwards}@keyframes fadelabel{to{opacity:0}}
+@media(max-width:379px){.proute b{font-size:17px}}@media(min-width:380px) and (max-width:459px){.proute b{font-size:20px}}
