@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Techkriti&#39;27 trip RSVP</title>
-<meta name="claude:search" content="A crew page for a student team trip to Techkriti'27 at IIT Kanpur, with the Techkriti'25 aftermovie playing as a full-page background, a green theme, a countdown, trip dates, a payment summary with the balance due per member, and a fun boarding pass made on the visitor's own device.">
+<meta name="claude:search" content="A crew page for a student team trip to Techkriti'27 at IIT Kanpur, with the Techkriti'25 aftermovie playing as a full-page background, a green theme, a countdown, trip dates, a payment summary with the balance due per member, and a boarding pass made on the visitor's own device after they enter a payment reference.">
 <link rel="icon" href="logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -169,7 +169,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
   <div class="must"><h3>Important</h3><ul>
     <li>Pay by <mark>26 December</mark>. Pass registration is on the same day.</li>
     <li>Before you pay, check the amount and the name <mark>Pranjal Srivastav</mark>.</li>
-    <li>After you pay, <mark>share the screenshot</mark> on the group.</li>
+    <li>After you pay, <mark>share the screenshot</mark> on the group, then enter the UTR number in the Pay now window to get your <mark>boarding pass</mark>.</li>
   </ul></div>
   <h3>Total collection: ₹58,100</h3>
   <div class="fund" role="img" aria-label="₹7,800 received out of ₹58,100"><i></i></div>
@@ -264,7 +264,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
 @media(prefers-reduced-motion:reduce){.movie .pl,.movie::after{animation:none}}
 </style>
 <a class="movie" href="https://youtu.be/9jI5KRNVtic" target="_blank" rel="noopener noreferrer"><span class="pl" aria-hidden="true">▶</span><span><small>🎬 SEE WHAT'S WAITING</small><b>Watch the Techkriti'25 aftermovie</b><span class="s">Opens on YouTube</span></span></a>
-<ol class="track" id="track" aria-label="Boarding pass steps"><li>Tap Board now</li><li>Your name</li><li>Your picks</li><li>Boarding pass</li></ol>
+<ol class="track" id="track" aria-label="Boarding pass steps"><li>Payment</li><li>Your name</li><li>Your picks</li><li>Boarding pass</li></ol>
 <div class="guide" aria-live="polite"><span class="av" aria-hidden="true">🧑‍🚀</span><div><small>MISSION CONTROL</small><p id="tip"></p></div></div>
 <div class="launch" id="launch"><button type="button" class="go" id="goBtn">Board now</button><p class="hint">Make your crew boarding pass. Nothing is sent anywhere.</p></div>
 
@@ -449,12 +449,12 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
   // ===== guide =====
   let stage = 0, lastTip = "";
   const TIPS = {
-    0: "The crew list is final. Tap <b>Board now</b> to make your boarding pass.",
+    0: "Payment number added. Tap <b>Board now</b> to make your boarding pass.",
     name: "Write your <b>full name</b>. It goes on your boarding pass.",
     nameOk: "Nice to have you on board! Tap <b>Next</b>.",
     2: "Pick everything you're excited about. Tap as many as you want 🎯",
     picks: (k) => `${k} picked! Your crew role: <b>${roleFor(INTERESTS.filter((i) => picked.has(i)))}</b>. Now tap <b>Make my pass</b>.`,
-    4: "Your boarding pass is ready. Take a screenshot and share it on the group. Balance payment is due by <b>26 December</b>."
+    4: "Your boarding pass is ready. Take a screenshot and share it on the group. Pranjal will match the UPI ref with your payment."
   };
   function tip(h) { if (h === lastTip) return; lastTip = h; const t = $("tip"); t.innerHTML = h; t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); }
   function track(n) { stage = n; $("track").querySelectorAll("li").forEach((li, i) => { li.classList.toggle("done", i < n || n >= 5); li.classList.toggle("now", i === n && n < 5); }); }
@@ -477,11 +477,11 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
     const route = el("div", "proute"); const a = el("div"); a.append(el("small", "", "From"), el("b", "", "ORIGINX"));
     const z = el("div", "r"); z.append(el("small", "", "To"), el("b", "", "IIT KANPUR")); const pl = el("span", "plane", "✈"); let taps = 0; pl.onclick = () => { if (++taps === 5) { taps = 0; pl.classList.add("roll"); boost = 30; toast("🛩️ Barrel roll! You found the secret."); setTimeout(() => pl.classList.remove("roll"), 900); } }; route.append(a, pl, z);
     const grid = el("div", "pgrid");
-    [["Passenger", r.name], ["Seat", seatFor(r.name)], ["Arrive", "27 Jan 2027"], ["Return", "1 Feb 2027"]].forEach(([k, v]) => { const d = el("div"); d.append(el("small", "", k), el("b", "", v)); grid.append(d); });
+    [["Passenger", r.name], ["Seat", seatFor(r.name)], ["Arrive", "27 Jan 2027"], ["Return", "1 Feb 2027"], ["Amount", "₹3,600"], ["UPI ref", document.body.dataset.ref || "-"]].forEach(([k, v]) => { const d = el("div"); d.append(el("small", "", k), el("b", "", v)); grid.append(d); });
     const code = el("div", "code"); let h = 7; for (const c of (r.name + " TECHKRITI27 IIT KANPUR").slice(0, 32)) { h = (h * 31 + c.charCodeAt(0)) % 997; const i = el("i"); i.style.flex = String(1 + (h % 4)); code.append(i, Object.assign(el("span"), { style: `flex:${1 + (h % 3)}` })); }
     const rl = el("div"); rl.style.marginTop = "14px"; rl.append(el("small", "", "Crew role"), el("span", "role", roleFor(r.interests))); rl.firstChild.style.cssText = "display:block;font-size:12px;opacity:.6;margin-bottom:4px";
     p.append(top, route, grid, rl, el("div", "stamp", "CREW"), el("div", "tear"), code,
-      el("p", "pmsg", "Welcome to the crew. This pass is just for fun. Your official Techkriti pass comes from the final registration."));
+      el("p", "pmsg", "Welcome to the crew. This pass counts once Pranjal has checked the payment. Your official Techkriti pass comes from the final registration."));
     const again = el("button", "btn ghost", "Back to trip details"); again.type = "button"; again.style.cssText = "display:flex;margin:16px auto 0";
     again.onclick = () => { $("passView").classList.add("hide"); $("rsvp").classList.remove("hide"); $("launch").before($("track"), document.querySelector(".guide")); form.classList.add("hide"); $("launch").classList.remove("hide"); stage = 0; step = 0; paint(); scrollTo({ top: 0, behavior: "smooth" }); };
     const wrap = el("div", "tiltwrap"); wrap.append(p); tilt(p);
@@ -504,8 +504,8 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
   const h = window.claude?.hot; h?.ready ? h.ready(start) : start(h?.data ?? {});
 }
 </script>
-<link rel="stylesheet" href="cool.css?v=5">
+<link rel="stylesheet" href="cool.css?v=6">
 <link rel="stylesheet" href="bg.css?v=5">
-<script src="cool.js?v=5"></script>
+<script src="cool.js?v=6"></script>
 <script src="bg.js?v=5"></script>
 </body></html>

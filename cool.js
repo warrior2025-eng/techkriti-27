@@ -48,7 +48,7 @@
   d.innerHTML = `<header><b>Pay for the trip</b><button type="button" class="x" aria-label="Close">×</button></header><div class="one"><b>₹3,600</b>Balance per Meerut member</div>
     <img width="230" height="230"><div>Scan with any UPI app. Payee: <b>Pranjal Srivastav</b></div><a class="go-upi"></a>
     <div class="idrow"><span><small>UPI ID</small>${ID}</span><button type="button" class="cp">Copy</button></div>
-    <p class="help" role="status" hidden></p><p>After you pay, share the screenshot on the group.</p>`;
+    <p class="help" role="status" hidden></p><form class="paid" novalidate><h3>Paid? Get your boarding pass</h3><label for="utr">UTR or UPI ref number, 12 digits</label><div class="utr"><input id="utr" name="utr" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Open the payment in your UPI app"><button type="submit" hidden>Get pass</button></div><p class="bad" role="alert" hidden></p></form>`;
   document.body.append(d);
   const q = (s) => d.querySelector(s), help = q(".help"), say = (t) => { help.textContent = t; help.hidden = !t; }; let amt = 3600, timer;
   const pick = (a) => { const o = OPT.find((x) => x[0] === a) || OPT[0]; amt = o[0]; say(""); clearTimeout(timer);
@@ -56,6 +56,14 @@
     const im = q("img"); im.src = `pay-${amt}-qr.png`; im.alt = `UPI QR code to pay ${inr(amt)} to Pranjal Srivastav`;
     q(".go-upi").textContent = `Open UPI app, pay ${inr(amt)}`;
     q(".go-upi").href = `upi://pay?pa=${encodeURIComponent(ID)}&pn=Pranjal%20Srivastav&am=${amt}&tn=${encodeURIComponent(o[2])}&cu=INR`; };
+  // the boarding pass opens only after a payment reference is entered; the page cannot check it with the bank, so it is printed on the pass
+  const pf = q(".paid"), utr = q("#utr"), go = q(".paid button"), bad = q(".bad"), clean = () => utr.value.replace(/\D/g, "");
+  const valid = (r) => /^\d{12}$/.test(r) && !/^(\d)\1{11}$/.test(r) && r !== "123456789012";
+  const unlock = (r) => { document.body.classList.add("paid-ok"); document.body.dataset.ref = r; };
+  utr.oninput = () => { go.hidden = !valid(clean()); bad.hidden = true; };
+  pf.onsubmit = (e) => { e.preventDefault(); const r = clean(); if (!valid(r)) { bad.textContent = "Enter the 12 digit number from your payment details."; bad.hidden = false; return; }
+    unlock(r); try { localStorage.setItem("tk27-ref", r); } catch {} d.close(); document.getElementById("goBtn").click(); };
+  try { const r = localStorage.getItem("tk27-ref"); if (r && valid(r)) unlock(r); } catch {}
   const open = (a) => { pick(a); d.showModal ? d.showModal() : d.setAttribute("open", ""); };
   d.querySelectorAll("[data-a]").forEach((b) => { b.onclick = () => pick(Number(b.dataset.a)); });
   q(".x").onclick = () => d.close(); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); d.addEventListener("close", () => clearTimeout(timer));
