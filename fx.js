@@ -8,7 +8,7 @@
   if (still) return;
   const later = []; let begun = false; const begin = () => { if (!begun) { begun = true; later.forEach((f) => f()); } }, onBegin = (f) => { begun ? f() : later.push(f); };
   // opening, once per visit, never in front of a payment link
-  let seen = ["#pay", "#agent", "#game", "#reactor"].includes(location.hash); try { seen = seen || sessionStorage.getItem("tk27-intro") === "1"; sessionStorage.setItem("tk27-intro", "1"); } catch {}
+  let seen = ["#pay", "#agent", "#game", "#reactor", "#ranks"].includes(location.hash); try { seen = seen || sessionStorage.getItem("tk27-intro") === "1"; sessionStorage.setItem("tk27-intro", "1"); } catch {}
   if (!seen) { const o = make("div", "intro", `<i></i><i></i><div class="boom"></div><div class="boom two"></div><div class="atom a"></div><div class="atom b"></div><u></u><p>${[..."TECHKRITI'27"].map((c, i) => `<b class="${i > 8 ? "y" : ""}" style="animation-delay:${500 + Math.abs(i - 5) * 45}ms">${c}</b>`).join("")}</p><span>Tap to enter</span>`);
     // a tap opens the doors and lets the sound start; without one they open by themselves
     document.body.append(o); let done = false; const go = () => { if (done) return; done = true; o.classList.add("open"); setTimeout(() => o.remove(), 700); begin(); }; o.onclick = go; setTimeout(go, 4700); }
