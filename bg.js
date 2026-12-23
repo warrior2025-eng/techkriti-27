@@ -1,8 +1,8 @@
 // aftermovie as the full-page background: short clips played one after another, then again from the first
 (() => {
-  const tall = matchMedia("(max-aspect-ratio: 1/1)").matches, kind = tall ? "phone" : "wide";
+  const tall = matchMedia("(max-aspect-ratio: 1/1)").matches, kind = tall ? "phone" : "lap";
   const clips = (tall ? [1, 2] : [1, 2, 3]).map((n) => `bg-${kind}-${n}.mp4`);
-  const film = document.createElement("div"); film.className = "film"; film.setAttribute("aria-hidden", "true"); film.style.backgroundImage = `url(bg-${kind}.jpg)`;
+  const film = document.createElement("div"); film.className = "film"; film.setAttribute("aria-hidden", "true"); film.style.backgroundImage = `url(bg-${tall ? "phone" : "wide"}.jpg)`;
   document.body.prepend(film);
   let paused = matchMedia("(prefers-reduced-motion: reduce)").matches || !!navigator.connection?.saveData, at = 0, started = false;
   const vids = [0, 1].map(() => { const v = document.createElement("video"); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "none"; film.append(v); return v; });
@@ -24,3 +24,6 @@
   addEventListener("pointerdown", () => { if (cur.paused) play(); }, { passive: true });
   play();
 })();
+// stop animations in sections that are off screen
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "80px" });
+  document.querySelectorAll(".siren,.hero,.scene,.tk,.scan,.movie,.track,.launch").forEach((n) => { if (!(n instanceof SVGElement)) io.observe(n); }); }

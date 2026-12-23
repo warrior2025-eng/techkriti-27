@@ -13,3 +13,8 @@ body::after{opacity:.1}body::before{background:radial-gradient(ellipse at center
 .top .brand{text-shadow:0 1px 6px #000}.brand span{opacity:.9}
 .film-btn{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;width:44px;height:44px;padding:0;border:1px solid rgba(211,242,111,.6);border-radius:50%;background:rgba(2,12,6,.82);cursor:pointer;display:grid;place-items:center}
 .film-btn svg{width:18px;height:18px;fill:#D3F26F}.film-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* keep the page light so the video plays smoothly on slow laptops */
+.hero,.card{backdrop-filter:none!important}
+body::before{animation:none!important;opacity:.8}body::after,.hero::after{display:none!important}
+.count .arc{filter:none!important}.title b,.doom{animation:none!important}.count>div.sec::after{display:none}
+.off,.off *,.off::before,.off::after,.off *::before,.off *::after{animation-play-state:paused!important}
