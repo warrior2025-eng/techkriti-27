@@ -3,12 +3,12 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const make = (tag, cls, html) => { const e = document.createElement(tag); e.className = cls; e.setAttribute("aria-hidden", "true"); if (html) e.innerHTML = html; return e; };
   // crossing bands under the first section
-  const line = "TECHKRITI'27 &nbsp; IIT KANPUR &nbsp; 28 TO 31 JAN &nbsp; 14 MEMBERS &nbsp; FUSIONX SYNDICATE &nbsp; ".repeat(4);
+  const line = "TECHKRITI'27 &nbsp; IIT KANPUR &nbsp; 28 TO 31 JAN &nbsp; 13 MEMBERS &nbsp; FUSIONX SYNDICATE &nbsp; ".repeat(4);
   $(".hero").after(make("div", "bands", `<div><span>${line}${line}</span></div><div><span>${line}${line}</span></div>`));
   if (still) return;
   const later = []; let begun = false; const begin = () => { if (!begun) { begun = true; later.forEach((f) => f()); } }, onBegin = (f) => { begun ? f() : later.push(f); };
-  // opening, once per visit, never in front of a payment link
-  let seen = ["#pay", "#agent", "#game", "#reactor", "#ranks"].includes(location.hash); try { seen = seen || sessionStorage.getItem("tk27-intro") === "1"; sessionStorage.setItem("tk27-intro", "1"); } catch {}
+  // opening, once per visit
+  let seen = ["#agent", "#game", "#reactor", "#ranks"].includes(location.hash); try { seen = seen || sessionStorage.getItem("tk27-intro") === "1"; sessionStorage.setItem("tk27-intro", "1"); } catch {}
   if (!seen) { const o = make("div", "intro", `<i></i><i></i><div class="boom"></div><div class="boom two"></div><div class="atom a"></div><div class="atom b"></div><u></u><p>${[..."TECHKRITI'27"].map((c, i) => `<b class="${i > 8 ? "y" : ""}" style="animation-delay:${500 + Math.abs(i - 5) * 45}ms">${c}</b>`).join("")}</p><span>Tap to enter</span>`);
     // a tap opens the doors and lets the sound start; without one they open by themselves
     document.body.append(o); let done = false; const go = () => { if (done) return; done = true; o.classList.add("open"); setTimeout(() => o.remove(), 700); begin(); }; o.onclick = go; setTimeout(go, 4700); }

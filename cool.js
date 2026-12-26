@@ -21,68 +21,13 @@
   const lines = ["MEERUT TO IIT KANPUR", "ARRIVE 27 JAN, AFTERNOON", "EVENT 28 TO 31 JAN", "DEPART 1 FEB, MORNING"], led = s.querySelector("i"); let ln = 0;
   const write = () => { const t = lines[ln++ % lines.length]; if (still) { led.textContent = t; return; } let k = 0; const id = setInterval(() => { led.textContent = t.slice(0, ++k); if (k >= t.length) clearInterval(id); }, 35); };
   write(); if (!still) setInterval(write, 3600);
-  // corner marks around the QR
-  const qr = pay.querySelector(".scan img"); if (qr) { const f = document.createElement("div"); f.className = "frame"; qr.replaceWith(f); f.append(qr); }
-  // live time left to pay
-  const due = pay.querySelector(".due"), end = new Date("2026-12-27T00:00:00+05:30").getTime();
-  if (due) { const box = document.createElement("div"); box.className = "left"; due.append(box); let timer;
-    const cells = ["days", "hours", "mins", "secs"].map((n) => { const c = document.createElement("span"), b = document.createElement("b"); c.append(b, n); box.append(c); return b; });
-    const run = () => { const ms = end - Date.now(); if (ms <= 0) { clearInterval(timer); box.classList.add("over"); box.textContent = "The deadline is over. Message Pranjal if your payment is pending."; return; }
-      const t = Math.floor(ms / 1000); [Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].forEach((v, i) => { cells[i].textContent = String(v).padStart(2, "0"); }); };
-    timer = setInterval(run, 1000); run(); }
   // numbers count up when seen
   if (still || !("IntersectionObserver" in window)) { s.classList.add("on"); return; }
   const count = (n) => { const full = n.textContent, to = Number(full.replace(/\D/g, "")), t0 = performance.now(); if (!to) return;
-    const go = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 1100)); if (k >= 1) { n.textContent = full; return; } n.textContent = "₹" + Math.round(to * (1 - Math.pow(1 - k, 4))).toLocaleString("en-IN"); requestAnimationFrame(go); };
+    const go = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 1100)); if (k >= 1) { n.textContent = full; return; } n.textContent = (full[0] === "-" ? "- ₹" : "₹") + Math.round(to * (1 - Math.pow(1 - k, 4))).toLocaleString("en-IN"); requestAnimationFrame(go); };
     requestAnimationFrame(go); };
   const bar = pay.querySelector(".fund"); pay.classList.add("wait");
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target);
     if (e.target === s) s.classList.add("on"); else if (e.target === bar) pay.classList.remove("wait"); else count(e.target); }), { threshold: .3 });
   [s, bar, ...pay.querySelectorAll(".tk strong,.fl b,.led dd")].forEach((n) => n && io.observe(n));
-})();
-// payment window, opened by every pay button
-(() => {
-  const ID = "mrsrivastav7668@nyes", OPT = [[3600, "Meerut member", "Techkriti 27 balance"]];
-  const inr = (n) => "₹" + n.toLocaleString("en-IN");
-  const d = document.createElement("dialog"); d.className = "paybox"; d.setAttribute("aria-label", "Pay for the trip");
-  d.innerHTML = `<header><b>Pay for the trip</b><button type="button" class="x" aria-label="Close">×</button></header><div class="one"><b>₹3,600</b>Balance per Meerut member</div>
-    <img width="230" height="230"><div>Scan with any UPI app. Payee: <b>Pranjal Srivastav</b></div><a class="go-upi"></a>
-    <div class="idrow"><span><small>UPI ID</small>${ID}</span><button type="button" class="cp">Copy</button></div>
-    <p class="help" role="status" hidden></p><form class="paid" novalidate><h3>Paid? Get your boarding pass</h3><label for="utr">UTR or UPI ref number, 12 digits</label><div class="utr"><input id="utr" name="utr" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Open the payment in your UPI app"><button type="submit" hidden>Get pass</button></div><p class="bad" role="alert" hidden></p></form>`;
-  document.body.append(d);
-  const q = (s) => d.querySelector(s), help = q(".help"), say = (t) => { help.textContent = t; help.hidden = !t; }; let amt = 3600, timer;
-  const pick = (a) => { const o = OPT.find((x) => x[0] === a) || OPT[0]; amt = o[0]; say(""); clearTimeout(timer);
-    d.querySelectorAll("[data-a]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.a) === amt)));
-    const im = q("img"); im.src = `pay-${amt}-qr.png`; im.alt = `UPI QR code to pay ${inr(amt)} to Pranjal Srivastav`;
-    q(".go-upi").textContent = `Open UPI app, pay ${inr(amt)}`;
-    q(".go-upi").href = `upi://pay?pa=${encodeURIComponent(ID)}&pn=Pranjal%20Srivastav&am=${amt}&tn=${encodeURIComponent(o[2])}&cu=INR`; };
-  // the boarding pass opens only after a payment reference is entered; the page cannot check it with the bank, so it is printed on the pass
-  const pf = q(".paid"), utr = q("#utr"), go = q(".paid button"), bad = q(".bad"), clean = () => utr.value.replace(/\D/g, "");
-  const valid = (r) => /^\d{12}$/.test(r) && !/^(\d)\1{11}$/.test(r) && r !== "123456789012";
-  const unlock = (r) => { document.body.classList.add("paid-ok"); document.body.dataset.ref = r; };
-  utr.oninput = () => { go.hidden = !valid(clean()); bad.hidden = true; };
-  pf.onsubmit = (e) => { e.preventDefault(); const r = clean(); if (!valid(r)) { bad.textContent = "Enter the 12 digit number from your payment details."; bad.hidden = false; return; }
-    unlock(r); try { localStorage.setItem("tk27-ref", r); } catch {} d.close(); document.getElementById("goBtn").click(); };
-  try { const r = localStorage.getItem("tk27-ref"); if (r && valid(r)) unlock(r); } catch {}
-  const open = (a) => { pick(a); d.showModal ? d.showModal() : d.setAttribute("open", ""); };
-  d.querySelectorAll("[data-a]").forEach((b) => { b.onclick = () => pick(Number(b.dataset.a)); });
-  q(".x").onclick = () => d.close(); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); d.addEventListener("close", () => clearTimeout(timer));
-  // wait for the UPI app; if this page is still in front, show the other ways to pay
-  const watch = () => { clearTimeout(timer); timer = setTimeout(() => { if (!document.hidden) say("UPI app did not open? Take a screenshot of this QR and upload it in your UPI app's scanner. Or copy the UPI ID and pay ₹3,600."); }, 1500); };
-  q(".go-upi").addEventListener("click", watch);
-  const copy = async () => { let ok = false;
-    try { await navigator.clipboard.writeText(ID); ok = true; } catch { const t = document.createElement("textarea"); t.value = ID; q(".idrow").append(t); t.select(); try { ok = document.execCommand("copy"); } catch {} t.remove(); }
-    say(ok ? `UPI ID copied. Paste it in your UPI app and enter ${inr(amt)}.` : "Could not copy. Press and hold the UPI ID to copy it."); };
-  q(".cp").onclick = copy;
-  // on a phone the button itself is the UPI link, so one tap goes to the app; on a laptop it shows the QR
-  const framed = self !== top, phone = !framed && matchMedia("(pointer: coarse)").matches; pick(3600);
-  // inside the Claude viewer app links are blocked, so the main action there is to copy the UPI ID
-  if (framed) { q(".go-upi").style.display = "none"; q(".idrow button").remove(); const b = document.createElement("button"); b.type = "button"; b.className = "cp big"; b.textContent = "Copy UPI ID"; b.onclick = copy; q(".idrow").after(b);
-    const ol = document.createElement("ol"); ["Copy the UPI ID", "Open your UPI app and paste it", "Pay ₹3,600 to Pranjal Srivastav"].forEach((t) => { const l = document.createElement("li"); l.textContent = t; ol.append(l); }); b.after(ol); }
-  const btns = document.querySelectorAll('.paynow, .tk a[href^="upi:"]');
-  if (phone) btns.forEach((a) => { a.href = q(".go-upi").href; }); else btns.forEach((a) => { a.href = "#payment"; });
-  // the Claude viewer blocks app links, so there the pay buttons open the same page on its own website, where they work
-  if (framed) { btns.forEach((a) => { a.href = "https://warrior2025-eng.github.io/techkriti-27/#pay"; a.target = "_blank"; a.rel = "noopener noreferrer"; }); return; }
-  if (location.hash === "#pay") open(3600);
-  btns.forEach((a) => a.addEventListener("click", (e) => { if (!phone) e.preventDefault(); open(3600); if (phone) watch(); }));
 })();

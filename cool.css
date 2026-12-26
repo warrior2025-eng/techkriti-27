@@ -12,44 +12,14 @@
 .tk{overflow:hidden;overflow:clip}.tk>div:first-child::after{content:"";position:absolute;inset:0 auto 0 -40%;width:26%;background:rgba(255,255,255,.2);transform:skewX(-18deg);animation:shineX 4.5s ease-in-out infinite;pointer-events:none}
 @keyframes shineX{55%,100%{left:125%}}
 .tk a{transition:transform .15s}.tk a:active{transform:scale(.96)}
-.left{flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.left span{padding:9px 4px 8px;border-radius:12px;background:#062E22;color:#CFE9C0;text-align:center;font-size:12.5px;font-weight:600;line-height:1.2}
-.left b{display:block;font:700 26px/1.15 "JetBrains Mono",monospace;letter-spacing:0;color:#D3F26F}
-.left.over{display:block;font-weight:800}
 .fund i{transform-origin:left;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.wait .fund i{transform:scaleX(0)}
-.scan{position:relative}.scan .frame{position:relative;max-width:290px;margin:12px auto}.scan .frame img{margin:0}
-.scan .frame::before,.scan .frame::after{content:"";position:absolute;width:34px;height:34px;border:5px solid #0B7A4B;animation:corner 1.8s ease-in-out infinite}
-.scan .frame::before{left:-8px;top:-8px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.scan .frame::after{right:-8px;bottom:-8px;border-left:0;border-top:0;border-radius:0 0 12px 0}
-@keyframes corner{50%{transform:scale(1.12)}}
-.paybox{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:0;border-radius:24px;background:#EFF8EA;color:#062E22;font:500 15px/1.45 Manrope,system-ui,sans-serif;text-align:center;overflow:auto;color-scheme:light}
-.paybox::backdrop{background:rgba(0,10,4,.82)}.paybox[open]{animation:popin .28s cubic-bezier(.16,1,.3,1)}@keyframes popin{from{transform:translateY(40px)}}
-.paybox header{display:flex;justify-content:space-between;align-items:center;text-align:left}.paybox header b{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.paybox button,.paybox .go-upi{font:inherit;cursor:pointer;border:0}
-.paybox .x{width:44px;height:44px;border-radius:50%;background:#D5E8D0;color:#062E22;font-size:22px;line-height:1}
-.paybox .who-pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
-.paybox .who-pays button{padding:10px 4px;border-radius:14px;background:#D5E8D0;color:#062E22;font-size:12.5px;line-height:1.3}.paybox .who-pays b{display:block;font-size:20px;font-weight:800}
-.paybox .who-pays [aria-pressed=true]{background:#0B7A4B;color:#fff}
-.paybox img{display:block;width:min(230px,62vw);height:auto;margin:10px auto 8px;border-radius:10px}
-.paybox .go-upi{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px;border-radius:14px;background:#0B7A4B;color:#fff;font-size:17px;font-weight:800;text-decoration:none}
-.paybox .idrow{display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 14px;border-radius:14px;background:#D5E8D0;text-align:left}.paybox .idrow span{flex:1;overflow-wrap:anywhere;user-select:all;font-weight:700}.paybox .idrow small{display:block;font-weight:500;user-select:none}
-.paybox .idrow button{min-height:44px;padding:8px 16px;border-radius:10px;background:#062E22;color:#fff;font-weight:800}
-.paybox p{margin:10px 0 0;font-size:14px}.paybox .help{padding:10px 12px;border-radius:12px;background:#BFE85A;font-weight:700}.paybox .help[hidden]{display:none}
-.paybox :focus-visible{outline:3px solid #0B7A4B;outline-offset:2px}
 /* small phones */
 .led dd{flex:none}
-@media(max-width:359px){.sum{padding-left:16px;padding-right:16px}.scene{margin-left:-16px;margin-right:-16px}.board{font-size:11.5px;left:12px;top:12px}.paybox{padding:16px}.paybox .who-pays{gap:6px}.paybox .who-pays b{font-size:17px}.paybox .who-pays button{font-size:12px}.left b{font-size:22px}.track li{font-size:11px}}
-@media(orientation:landscape) and (max-height:480px){.paybox{width:min(560px,calc(100vw - 24px))}}
+@media(max-width:359px){.sum{padding-left:16px;padding-right:16px}.scene{margin-left:-16px;margin-right:-16px}.board{font-size:11.5px;left:12px;top:12px}.track li{font-size:11px}}
 .pass .stamp{top:338px}
-@media(max-width:379px){.proute b{font-size:20px;white-space:nowrap}.ptop{font-size:11px;letter-spacing:.1em}.plane{font-size:22px}.paybox .idrow{padding-left:10px;gap:6px}.paybox .idrow span{font-size:13.5px}.paybox .idrow button{padding:8px 12px}}
+@media(max-width:379px){.proute b{font-size:20px;white-space:nowrap}.ptop{font-size:11px;letter-spacing:.1em}.plane{font-size:22px}}
 .tk{grid-template-columns:1fr!important}
-.paybox .one{margin:12px 0 2px;padding:10px;border-radius:14px;background:#0B7A4B;color:#fff}.paybox .one b{display:block;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
-.paybox{scrollbar-width:thin;scrollbar-color:#0B7A4B transparent}
-.paybox .big{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:14px;background:#0B7A4B;color:#fff;font-size:17px;font-weight:800}
-.paybox ol{margin:12px 0 0;padding:0 0 0 24px;text-align:left;font-size:15px;line-height:1.6;font-weight:600}
-/* boarding pass stays hidden until a payment reference is entered */
-body:not(.paid-ok) :is(#track,.guide,#launch,#form){display:none!important}
-.paybox .paid{margin:14px 0 0;padding:14px;border-radius:16px;border:2px solid #0B7A4B;text-align:left}
-.paybox .paid h3{margin:0 0 4px;font:800 17px/1.3 Manrope,system-ui,sans-serif;color:#062E22}.paybox .paid label{display:block;font-size:14px;font-weight:600}
-.paybox .utr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.paybox .utr input{flex:1 1 190px;min-height:46px;padding:10px 12px;border:1.5px solid #0B7A4B;border-radius:12px;background:#fff;color:#062E22;font:600 16px Manrope,system-ui,sans-serif}
-.paybox .utr input::placeholder{color:#5A7566;font-weight:500;font-size:14px}.paybox .utr button{flex:1 0 110px;min-height:46px;padding:10px 16px;border-radius:12px;background:#0B7A4B;color:#fff;font-weight:800}.paybox .utr button[hidden]{display:none}
-.paybox .bad{color:#A31212;font-weight:700}
+
+/* collection ledger, all paid */
+.led .fin{margin-top:6px;padding:16px 18px;border:0!important;border-radius:16px;background:#BFE85A;color:#062E22;text-shadow:none}.led .fin small{color:#0B4A33}.led .fin dd{font-size:26px}
+@media(min-width:1100px){.sum .tk{grid-row:3;align-self:stretch;margin-top:18px}.sum .tk>div{display:flex;flex-direction:column;justify-content:center}.sum .led{grid-column:2;grid-row:3}.led .fin dd{font-size:30px}}
