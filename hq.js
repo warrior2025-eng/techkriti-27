@@ -5,14 +5,14 @@
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const btn = (c, x, f) => { const b = el("button", c, x); b.type = "button"; b.onclick = f; return b; };
   const add = (p, ...k) => { p.append(...k.filter(Boolean)); return p; };
-  let F = null, user = null, me = null, state = CFG ? "off" : "soon", members = new Map(), entries = [], crewLast = null, tab = "events", q = "", kind = "all", stops = [], openEv = null, room = null, roomStop = null;
+  let F = null, user = null, me = null, state = CFG ? "off" : "soon", members = new Map(), entries = [], crewLast = null, tab = "events", q = "", stops = [], openEv = null, room = null, roomStop = null;
   const inTeam = (e) => user && e.members.includes(user.uid), mine = () => entries.filter(inTeam), nm = (u) => members.get(u)?.name || "Crew member", cap = () => me?.role === "captain";
   const ms = (t) => t?.toMillis ? t.toMillis() : Date.now();
 
   // ---- frame ----
   const box = el("section", "hq"); box.id = "crew"; at.after(box);
-  const head = el("div", "hq-head"), tabs = el("div", "hq-tabs"), body = el("div", "hq-body"), who = el("div", "hq-who"); tabs.setAttribute("role", "tablist");
-  add(head, add(el("div"), el("h2", "", "Crew HQ"), el("p", "", "Every rule of all 27 events, and who from our crew is in which team.")), who); add(box, head, tabs, body);
+  const head = el("div", "hq-head"), tabs = el("div", "hq-tabs"), body = el("div", "hq-body"), steps = el("div", "hq-steps"), who = el("div", "hq-who"); tabs.setAttribute("role", "tablist");
+  add(head, add(el("div"), el("h2", "", "Crew HQ"), el("p", "", "Pick your events, make teams and talk to them, all on one page.")), who); add(box, head, steps, tabs, body);
   const toast = (t) => { document.querySelector(".hq-toast")?.remove(); const n = el("div", "hq-toast", t); n.setAttribute("role", "status"); (document.querySelector("dialog[open]") || document.body).append(n); setTimeout(() => n.remove(), 3800); };
   const fail = (e) => { console.warn(e?.code || e); toast(/permission/.test(e?.code || "") ? "That is not allowed, or it just changed. Try again." : /unavailable|network/.test(e?.code || "") ? "No internet. Try again." : "It did not save. Try again."); };
   const run = (f) => async (ev) => { const b = ev?.currentTarget; if (b?.disabled) return; if (b) b.disabled = true; try { await f(ev); } catch (e) { fail(e); } finally { if (b) b.disabled = false; } };
@@ -22,20 +22,29 @@
   const sheet = dialog("hq-sheet"), form = dialog("hq-form"), chat = dialog("hq-chat");
 
   // ---- last dates ----
-  const left = (e) => { if (!e.iso) return ""; const t = Date.parse(e.iso) - Date.now(); if (t < 0) return "closed"; const h = Math.floor(t / 36e5); return h < 1 ? "closing now" : h < 48 ? `${h} ${h === 1 ? "hour" : "hours"} left` : `${Math.floor(h / 24)} days left`; };
-  const size = (e) => e.max === 1 ? "Solo" : e.min === 1 ? `Solo or team of ${e.max}` : `Team of ${e.min} to ${e.max}`;
+  const left = (e) => { if (!e.iso) return ""; const t = Date.parse(e.iso) - Date.now(); if (t < 0) return /midnight/.test(e.by) ? "check if still open" : "closed"; const h = Math.floor(t / 36e5); return h < 1 ? "closing now" : h < 48 ? `${h} ${h === 1 ? "hour" : "hours"} left` : `${Math.floor(h / 24)} days left`; };
+  const size = (e) => e.max === 1 ? "Solo" : e.min === 1 ? `1 to ${e.max} people` : `${e.min} to ${e.max} people`;
 
-  // ---- events list, open to everyone ----
-  const KINDS = [["all", "All"], ["pick", "Our picks"], ["solo", "Can go solo"], ["walk", "No preparation file"], ["prepare", "Slides, code or speech"], ["build", "Robots and drones"]];
-  const list = el("ul", "hq-list"), none = el("p", "hq-none", "No event matches this. Try another word."), search = el("input"), chips = el("div", "hq-chips"), evPane = el("div");
-  search.type = "search"; search.placeholder = "Search robot, quiz, coding"; search.setAttribute("aria-label", "Search events"); search.oninput = () => { q = search.value.trim().toLowerCase(); drawList(); };
-  KINDS.forEach(([k, t]) => { const b = btn("", t, () => { kind = k; drawList(); }); b.dataset.k = k; chips.append(b); }); add(evPane, search, chips, list, none);
-  const drawList = () => { [...chips.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kind)));
-    const rows = EV.filter((e) => (kind === "all" || (kind === "pick" ? e.pick : kind === "solo" ? e.min === 1 : e.kind === kind)) && (!q || `${e.name} ${e.line} ${e.mean} ${e.body.replace(/<[^>]+>/g, " ")}`.toLowerCase().includes(q)));
-    if (q) rows.sort((a, b) => Number(b.name.toLowerCase().includes(q)) - Number(a.name.toLowerCase().includes(q)));
-    none.hidden = rows.length > 0; list.replaceChildren(...rows.map((e) => { const li = el("li"), b = btn("", null, () => showEvent(e.id)), n = entries.filter((x) => x.event === e.id), l = left(e), d = el("span", "dt", e.iso ? e.by : "Date not out");
-      if (l) d.append(el("small", l === "closed" ? "shut" : "", l)); const a = el("span", "nm"); a.append(el("b", "", e.name), el("small", "", e.line)); add(b, a, el("span", "sz", size(e)), d);
-      if (n.length) { const c = n.reduce((s, x) => s + x.members.length, 0); b.append(el("span", "in" + (n.some(inTeam) ? " me" : ""), n.some(inTeam) ? "You are in" : `${c} from crew`)); } li.append(b); return li; })); };
+  // ---- event map: three lines, every event is a stop. Open to everyone ----
+  const LINES = [["walk", "Play line", "Just come and play. Nothing to make."], ["prepare", "Create line", "Make slides, code or a speech first."], ["build", "Machine line", "Bring your own robot, car or drone."]];
+  const evPane = el("div"), map = el("div", "hq-map"), none = el("p", "hq-none", "No event found. Try another word, like robot or quiz."), search = el("input"); let openLine = "walk";
+  search.type = "search"; search.placeholder = "Search: robot, quiz, coding"; search.setAttribute("aria-label", "Search events"); search.oninput = () => { q = search.value.trim().toLowerCase(); drawList(); };
+  const note = el("p", "hq-when"); add(note, el("b", "", "Last date: "), "31 December for most events. Finish Integration Bee and III by 29 December."); add(evPane, note, search, map, none);
+  const stop = (e) => { const li = el("li"), n = entries.filter((x) => x.event === e.id), in2 = n.some(inTeam), c = n.reduce((s, x) => s + x.members.length, 0), b = btn(in2 ? "me" : n.length ? "some" : "", null, () => showEvent(e.id)), dotm = el("span", "st", c ? String(c) : ""), t = el("span", "nm"), shut = left(e) === "closed"; dotm.setAttribute("aria-hidden", "true");
+    add(t, el("b", "", e.name), el("small", "", e.line)); const m = el("span", "sz", shut ? "Closed" : size(e)); add(b, dotm, t, m); if (in2 || c) t.append(el("em", "", in2 ? "You are in" : `${c} from our crew`)); li.append(b); return li; };
+  const drawList = () => { let total = 0; map.classList.toggle("find", !!q); map.replaceChildren(...LINES.map(([k, name, about]) => { const rows = EV.filter((e) => e.kind === k && (!q || `${e.name} ${e.line} ${e.mean}`.toLowerCase().includes(q))); total += rows.length; const g = el("section", "ln " + k + (openLine === k ? " open" : "")), h = btn("sign", null, () => { openLine = openLine === k ? "" : k; drawList(); map.querySelector(`.${k} .sign`)?.focus({ preventScroll: true }); }), ul = el("ul");
+      add(h, add(el("span"), el("b", "", name), el("small", "", about)), el("i", "", `${rows.length} stops`)); h.setAttribute("aria-expanded", String(openLine === k || !!q)); ul.append(...rows.map(stop)); add(g, h, ul); g.hidden = !rows.length; return g; })); none.hidden = total > 0; };
+
+  // ---- what to do next: four stops, one sentence, one button ----
+  const drawSteps = () => { const m = mine(), todo = m.find((x) => !x.reg && x.owner === user?.uid), wait = m.find((x) => !x.reg), at = state !== "in" ? 0 : !m.length ? 1 : wait ? 2 : 3, ol = el("ol"), say = el("div", "say"), t = el("p");
+    ["Log in", "Choose event", "Register", "Chat"].forEach((n, i) => { const li = el("li", i < at ? "ok" : i === at ? "now" : "", n); if (i === at) li.setAttribute("aria-current", "step"); ol.append(li); }); say.append(t);
+    if (state === "soon") { t.textContent = "Crew login works on the main website. You can read every rule here."; }
+    else if (state === "off") { t.textContent = "Crew members, log in with the Google email you gave us. Visitors can read every rule below."; say.append(btn("main", "Log in", login)); }
+    else if (state === "busy") t.textContent = "Opening your crew page."; else if (state === "name" || state === "no") { t.textContent = state === "no" ? "This email is not on the crew list." : "One last thing. Tell the crew your name."; if (tab !== "mine") say.append(btn("main", "Continue", () => { tab = "mine"; draw(); })); }
+    else if (at === 1) { t.textContent = "Tap any stop on the map, then add your name or make a team."; if (tab !== "events") say.append(btn("main", "Open the map", () => { tab = "events"; draw(); })); }
+    else if (at === 2) { const x = todo || wait, e = by[x.event]; if (todo) { t.textContent = `Register ${e.name} on Techkriti's website, then tell us it is done.`; const a = el("a", "main", "Register"); a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; add(say, a, btn("", "It is done", run(() => F.updateDoc(F.doc(F.db, "entries", x.id), { reg: true })))); } else { t.textContent = `Your team leader has to register ${e.name} on Techkriti's website.`; if (x.team) say.append(btn("main", "Ask in team chat", () => openRoom(x.id))); } }
+    else { const x = m.find((y) => y.team); t.textContent = "All your events are registered. Plan with your team."; say.append(btn("main", x ? "Open team chat" : "Open crew chat", () => openRoom(x ? x.id : "crew"))); }
+    steps.replaceChildren(ol, say); };
 
   // ---- one event ----
   const showEvent = (id) => { const e = by[id]; if (!e) return; openEv = id; const h = el("header"), t = el("div"), bar = btn("x", "Close", () => sheet.close()); add(t, el("h3", "", e.name), el("p", "", e.mean)); add(h, t, bar);
@@ -43,10 +52,10 @@
     rules.innerHTML = e.body; v.innerHTML = "<b>Should we enter?</b> " + e.verdict; const go = el("a", "", "Register on Techkriti"); go.href = e.url; go.target = "_blank"; go.rel = "noopener noreferrer";
     const share = btn("", "Copy link", run(async () => { await navigator.clipboard.writeText(location.origin + location.pathname + "#event-" + id); toast("Link copied"); })); add(foot, go, share);
     sheet.replaceChildren(h, facts, w, rules, v, foot, el("p", "src", "Rules read from Techkriti's rulebooks on 27 December 2026. Tips are our own. Rules can change.")); drawWho(); open(sheet); sheet.scrollTop = 0; };
-  const drawWho = () => { const w = sheet.querySelector(".who"); if (!w || !openEv) return; const e = by[openEv], here = entries.filter((x) => x.event === e.id); w.replaceChildren(el("h4", "", "From our crew"));
+  const drawWho = () => { const w = sheet.querySelector(".who"); if (!w || !openEv) return; const e = by[openEv], here = entries.filter((x) => x.event === e.id); w.replaceChildren(el("h4", "", "Our crew in this event"));
     if (state !== "in") { w.append(el("p", "", state === "soon" ? "Crew login works on the main website." : "Log in with your crew email to see teams or add your name.")); if (state === "off") w.append(btn("main", "Crew login", login)); return; }
-    here.length ? here.forEach((x) => w.append(card(x))) : w.append(el("p", "", "Nobody yet. Be the first."));
-    if (!here.some(inTeam)) { const full = mine().length >= LIMIT, acts = el("div", "acts"); if (full) w.append(el("p", "", `You are already in ${LIMIT} events. Leave one to join another.`)); else { if (e.min === 1) acts.append(btn("main", "Add my name, solo", run(() => make(e, "", "")))); if (e.max > 1) acts.append(btn(e.min === 1 ? "" : "main", "Make a new team", () => teamForm(e))); w.append(acts); } } };
+    here.length ? here.forEach((x) => w.append(card(x))) : w.append(el("p", "", e.max === 1 ? "Nobody yet. Add your name to be the first." : "Nobody yet. Make the first team."));
+    if (!here.some(inTeam)) { const full = mine().length >= LIMIT, acts = el("div", "acts"); if (full) w.append(el("p", "", `You are already in ${LIMIT} events. Leave one to join another.`)); else { if (e.min === 1) acts.append(btn("main", e.max === 1 ? "Add my name" : "I will play alone", run(() => make(e, "", "")))); if (e.max > 1) acts.append(btn(e.min === 1 ? "" : "main", "Make a team", () => teamForm(e))); w.append(acts); } } };
 
   // ---- one team or solo entry ----
   const fresh = (e) => inTeam(e) && e.last && e.last.by !== user.uid && ms(e.last.at) > Number(seenAt(e.id));
@@ -91,8 +100,8 @@
     crew: () => { const d = el("div"), t = el("div", "hq-people"); add(d, el("h3", "", `${members.size} of 13 have joined`)); [...members].sort((a, b) => a[1].name.localeCompare(b[1].name)).forEach(([u, m]) => { const r = el("div"), l = el("div", "evs"), n = el("b", "", m.name); if (m.role === "captain") n.append(el("small", "", "Crew Captain")); entries.filter((x) => x.members.includes(u)).forEach((x) => l.append(btn(x.reg ? "yes" : "", by[x.event].name + (x.team ? `, ${x.team}` : ", solo"), () => showEvent(x.event)))); if (!l.childElementCount) l.append(el("span", "", "No event yet")); add(r, n, l); t.append(r); }); d.append(t);
       const acts = el("div", "acts"); if (entries.length) acts.append(btn("main", "Copy full list", run(async () => { await navigator.clipboard.writeText(text()); toast("List copied. Paste it in WhatsApp."); }))); d.append(acts); return d; },
     chat: () => { const d = el("div", "hq-rooms"), row = (id, name, sub, dot) => { const b = btn("", null, () => openRoom(id)); add(b, add(el("span"), el("b", "", name), el("small", "", sub)), dot && el("i", "dot")); return b; }; d.append(row("crew", "Crew chat", "All 13 members", crewNew())); mine().filter((x) => x.team).forEach((x) => d.append(row(x.id, x.team, `${by[x.event].name}, ${x.members.length} ${x.members.length === 1 ? "member" : "members"}`, fresh(x)))); return d; } };
-  const draw = () => { tabs.replaceChildren(...TABS.map(([k, t]) => { const b = btn("", t, () => { tab = k; draw(); }); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); if (state === "in" && k === "chat" && (crewNew() || mine().some(fresh))) b.append(el("i", "dot")); return b; }));
-    who.replaceChildren(); if (state === "in") add(who, el("span", "", me.name), btn("", "Log out", run(() => F.signOut(F.auth)))); else if (state === "off") who.append(btn("main", "Crew login", login));
+  const draw = () => { drawSteps(); tabs.replaceChildren(...TABS.map(([k, t]) => { const b = btn("", t, () => { tab = k; draw(); }); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); if (state === "in" && k === "chat" && (crewNew() || mine().some(fresh))) b.append(el("i", "dot")); return b; }));
+    who.replaceChildren(); if (state === "in") add(who, el("span", "", me.name), btn("", "Log out", run(() => F.signOut(F.auth)))); 
     if (tab !== "events" && state === "name" && body.querySelector(".hq-gate form")) return; const p = tab === "events" || state === "in" ? panes[tab]() : gate(); if (body.firstChild !== p) body.replaceChildren(p); };
 
   // ---- login and live data. The Firebase files load only when needed ----
