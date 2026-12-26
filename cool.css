@@ -23,3 +23,5 @@
 /* collection ledger, all paid */
 .led .fin{margin-top:6px;padding:16px 18px;border:0!important;border-radius:16px;background:#BFE85A;color:#062E22;text-shadow:none}.led .fin small{color:#0B4A33}.led .fin dd{font-size:26px}
 @media(min-width:1100px){.sum .tk{grid-row:3;align-self:stretch;margin-top:18px}.sum .tk>div{display:flex;flex-direction:column;justify-content:center}.sum .led{grid-column:2;grid-row:3}.led .fin dd{font-size:30px}}
+/* boarding passes are sent by email, so the maker is not shown on the page */
+#track,.guide,#launch,#form,#passView{display:none!important}
