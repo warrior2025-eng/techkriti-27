@@ -1,0 +1,2 @@
+// Public address of the crew database. Who can read or write is decided by the private rules inside Firebase, not by this file.
+window.TK_FB = location.hostname === "warrior2025-eng.github.io" ? { apiKey: "AIzaSyCtQKmU53Yl4gwLmpPh9nkf_fM825HMxwg", authDomain: "techkriti-27-crew.firebaseapp.com", projectId: "techkriti-27-crew", messagingSenderId: "176343176930", appId: "1:176343176930:web:b98001d714b44ec696f0bb" } : null;
