@@ -9,9 +9,9 @@
   const later = []; let begun = false; const begin = () => { if (!begun) { begun = true; later.forEach((f) => f()); } }, onBegin = (f) => { begun ? f() : later.push(f); };
   // opening, once per visit
   let seen = ["#agent", "#game", "#reactor", "#ranks", "#crew"].includes(location.hash) || /^#(event|join)-/.test(location.hash); try { seen = seen || sessionStorage.getItem("tk27-intro") === "1"; sessionStorage.setItem("tk27-intro", "1"); } catch {}
-  if (!seen) { const o = make("div", "intro", `<i></i><i></i><div class="boom"></div><div class="boom two"></div><div class="atom a"></div><div class="atom b"></div><u></u><p>${[..."TECHKRITI'27"].map((c, i) => `<b class="${i > 8 ? "y" : ""}" style="animation-delay:${500 + Math.abs(i - 5) * 45}ms">${c}</b>`).join("")}</p><span>Tap to enter</span>`);
+  if (!seen) { const row = (w, from) => `<div class="ir">${[...w].map((c, i) => `<b style="--d:${900 + (from + i) * 55}ms">${c}</b>`).join("")}</div>`, o = make("div", "intro", `<div class="ic"><div class="ib">${row("TECHKRITI", 0)}${row("'27", 9)}<em></em></div><div class="iw"><small></small><small></small><small></small><small></small></div></div><div class="it"></div><span>Tap to enter</span>`);
     // a tap opens the doors and lets the sound start; without one they open by themselves
-    document.body.append(o); let done = false; const go = () => { if (done) return; done = true; o.classList.add("open"); setTimeout(() => o.remove(), 700); begin(); }; o.onclick = go; setTimeout(go, 4700); }
+    document.body.append(o); let done = false; const go = () => { if (done) return; done = true; o.classList.add("open"); setTimeout(() => o.remove(), 1050); begin(); }; o.onclick = go; setTimeout(go, 3600); }
   // title letters
   const t = $(".title"); if (t) { const second = $("b", t).textContent, first = t.textContent.replace(second, "").trim(); t.setAttribute("aria-label", `${first} ${second}`);
     const mix = (k) => { const a = [74, 222, 128], b = [217, 249, 157]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k))})`; };
