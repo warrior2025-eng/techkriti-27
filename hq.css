@@ -93,3 +93,9 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.railtop{display:no
 @media(prefers-reduced-motion:reduce){.car{transition:none}}
 .play .lab{margin-top:22px!important}.play .lab:first-child{margin-top:0!important}@media(min-width:1100px){.play .lab{margin-top:0!important}}
 @media(prefers-reduced-motion:reduce){.title b{text-shadow:none!important}}
+
+/* solo players and the two chat groups */
+.solos{display:grid;border-radius:16px;background:#0E311B;padding:4px 16px}.solos>div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:13px 0;border-top:1px solid #1D4A2D}.solos>div:first-child{border:0}.hq .solos .evn{min-height:32px;justify-content:flex-start;padding:0;background:none;color:#D3F26F;font-size:16.5px;font-weight:800;text-align:left}.solos p{font-weight:600;overflow-wrap:anywhere}
+.hq-rooms h3{margin:0}.hq-rooms h3.gap{margin-top:20px}.hq-rooms>p{color:#C5DBC9}
+@media(max-width:719px){.solos>div{grid-template-columns:1fr}}
+@media(max-width:719px){.hq-people>div>b,.hq-people>div>span{display:block}.hq-people>div>span{margin-top:3px}}
