@@ -1,18 +1,20 @@
-// Leaderboard layout. No names or scores are invented: spots stay open until crew login exists.
+// Crew leaderboard. Real names and scores come from Crew HQ after login; visitors see open spots only.
 (() => {
   const after = document.querySelector(".play"); if (!after) return; const read = (n) => { try { return parseFloat(localStorage.getItem(n)) || 0; } catch { return 0; } };
-  const face = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.6"/><path d="M3 22a9 8 0 0 1 18 0z"/></svg>';
-  const spot = (n, w) => `<div class="p${n}"><div class="face">${face}</div><span>Open spot</span><div class="step" aria-label="${w} place">${n}</div></div>`;
-  const s = document.createElement("section"); s.className = "lab ranks"; s.id = "ranks";
-  s.innerHTML = `<h2>Crew leaderboard</h2><p>13 spots, one for each of us.</p><div class="tabs" role="tablist" aria-label="Choose a leaderboard"><button type="button" role="tab" data-t="all">Overall</button><button type="button" role="tab" data-t="train">Syndicate Express</button><button type="button" role="tab" data-t="star">Light a star</button></div>
-    <div id="r-panel" role="tabpanel"><div class="podium">${spot(2, "Second")}${spot(1, "First")}${spot(3, "Third")}</div><ol class="rest">${Array.from({ length: 10 }, (_, i) => `<li><b>${i + 4}</b>Open spot</li>`).join("")}</ol>
-    <div class="me"><div><strong>Your best</strong><small></small></div><output></output></div><p class="how"></p></div><div class="soon">Names and live ranks start when crew email login opens</div>`;
-  after.after(s);
-  const tabs = [...s.querySelectorAll(".tabs button")], small = s.querySelector(".me small"), out = s.querySelector("output"), how = s.querySelector(".how"); let at = "all";
-  const show = (t) => { at = t; tabs.forEach((b) => { const y = b.dataset.t === t; b.setAttribute("aria-selected", String(y)); b.tabIndex = y ? 0 : -1; b.setAttribute("aria-controls", "r-panel"); }); const a = read("tk27-best3"), b = read("tk27-star");
-    if (t === "train") { out.textContent = a ? String(a) : "-"; small.textContent = a ? "Saved on this device" : "Play Syndicate Express to set one"; how.textContent = "Highest score wins."; }
-    else if (t === "star") { out.textContent = b ? b.toFixed(1) + " s" : "-"; small.textContent = b ? "Saved on this device" : "Light a star to set one"; how.textContent = "Fastest time wins."; }
-    else { const n = (a ? 1 : 0) + (b ? 1 : 0); out.textContent = n + " of 2"; small.textContent = n === 2 ? "Both games played, ready to rank" : "Games played. Play both to be ranked"; how.textContent = "In each game, 1st gets 13 points and 13th gets 1. Highest total leads."; } };
-  tabs.forEach((b, i) => { b.onclick = () => show(b.dataset.t); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + 3) % 3]; show(n.dataset.t); n.focus(); }; });
-  show("all"); addEventListener("tk27best", () => show(at)); if (location.hash === "#ranks") setTimeout(() => s.scrollIntoView({ block: "start" }), 900);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.6"/><path d="M3 22a9 8 0 0 1 18 0z"/></svg>';
+  const s = el("section", "lab ranks"); s.id = "ranks"; const tabs = el("div", "tabs"), panel = el("div"), pod = el("div", "podium"), rest = el("ol", "rest"), me = el("div", "me"), mt = el("div"), small = el("small"), out = el("output"), how = el("p", "how"), soon = el("p", "soon");
+  tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Choose a leaderboard"); panel.id = "r-panel"; panel.setAttribute("role", "tabpanel"); mt.append(el("strong", "", "Your best"), small); me.append(mt, out); panel.append(pod, rest, me, how); s.append(el("h2", "", "Crew leaderboard"), el("p", "", "13 spots, one for each of us."), tabs, panel, soon); after.after(s);
+  let at = "all", data = null; const T = [["all", "Overall"], ["train", "Syndicate Express"], ["star", "Light a star"]].map(([k, n]) => { const b = el("button", "", n); b.type = "button"; b.dataset.t = k; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "r-panel"); tabs.append(b); return b; });
+  const order = (k) => (data || []).filter((p) => p[k] > 0).sort((a, b) => k === "star" ? a.star - b.star : b[k] - a[k]);
+  const table = () => { if (at !== "all") return order(at).map((p) => ({ ...p, show: at === "star" ? p.star.toFixed(1) + " s" : String(p.train) })); const pts = new Map(); for (const k of ["train", "star"]) order(k).forEach((p, i) => { const o = pts.get(p.id) || { ...p, n: 0 }; o.n += 13 - i; pts.set(p.id, o); }); return [...pts.values()].sort((a, b) => b.n - a.n).map((p) => ({ ...p, show: p.n + " pts" })); };
+  const show = (t = at) => { at = t; T.forEach((b) => { const y = b.dataset.t === t; b.setAttribute("aria-selected", String(y)); b.tabIndex = y ? 0 : -1; }); const rows = table(), a = read("tk27-best3"), b = read("tk27-star");
+    pod.replaceChildren(...[1, 0, 2].map((i) => { const p = rows[i], d = el("div", `p${i + 1}${p ? " full" : ""}${p?.me ? " mine" : ""}`), f = el("div", "face"), st = el("div", "step", String(i + 1)); if (p) f.textContent = p.name.trim().split(/\s+/).map((w) => w[0]).filter((c, j, r) => !j || j === r.length - 1).join("").toUpperCase(); else f.innerHTML = ICON; d.append(f, el("span", "", p ? p.name.split(" ")[0] : "Open spot")); if (p) d.append(el("em", "", p.show)); d.append(st); return d; }));
+    rest.replaceChildren(...Array.from({ length: 10 }, (_, i) => { const p = rows[i + 3], li = el("li", p ? (p.me ? "full mine" : "full") : ""); li.append(el("b", "", String(i + 4)), el("span", "", p ? p.name.split(" ")[0] : "Open spot")); if (p) li.append(el("em", "", p.show)); return li; }));
+    if (t === "train") { out.textContent = a ? String(a) : "-"; small.textContent = a ? "Your highest score" : "Play Syndicate Express to set one"; how.textContent = "Highest score wins."; }
+    else if (t === "star") { out.textContent = b ? b.toFixed(1) + " s" : "-"; small.textContent = b ? "Your fastest time" : "Light a star to set one"; how.textContent = "Fastest time wins."; }
+    else { const n = (a ? 1 : 0) + (b ? 1 : 0); out.textContent = `${n} of 2`; small.textContent = n === 2 ? "Both games played" : "Games played. Play both for more points"; how.textContent = "In each game, 1st gets 13 points, 2nd gets 12, and so on."; }
+    soon.textContent = data ? "Live. Your best score is added by itself." : "Crew members, log in to see names and add your score."; };
+  T.forEach((b, i) => { b.onclick = () => show(b.dataset.t); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = T[(i + d + 3) % 3]; show(n.dataset.t); n.focus(); }; });
+  show(); addEventListener("tk27best", () => show()); addEventListener("tk27scores", (e) => { data = e.detail; show(); }); if (location.hash === "#ranks") setTimeout(() => s.scrollIntoView({ block: "start" }), 900);
 })();
