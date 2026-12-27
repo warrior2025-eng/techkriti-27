@@ -41,8 +41,8 @@
     for (let i = 0; i < 16; i++) { const s = make("div", "spark"), a = i / 16 * 6.283 + Math.random() * .4, d = 50 + Math.random() * 80; s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${["#D3F26F", "#1FA365", "#fff"][i % 3]}`; host.append(s);
       s.animate([{ transform: "scale(1)" }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 30}px) rotate(${a * 200}deg) scale(0)` }], { duration: 650, easing: "cubic-bezier(.1,.7,.3,1)" }).onfinish = () => s.remove(); } });
   // drop the constant motion if this device cannot keep up
-  let slow = 0; const check = () => { if (document.hidden) return setTimeout(check, 3000); let n = 0; const s = performance.now(), f = () => { n++; const e = performance.now() - s; if (e < 2500) requestAnimationFrame(f); else if (n / (e / 1000) < 22) { if (++slow > 2) root.classList.add("lite"); else setTimeout(check, 4000); } }; requestAnimationFrame(f); };
-  setTimeout(check, 7000);
+  let slow = 0, good = 0; const check = () => { if (document.hidden || !document.hasFocus()) return setTimeout(check, 3000); let n = 0; const s = performance.now(), f = () => { n++; const e = performance.now() - s; if (e < 2500) return requestAnimationFrame(f); if (document.hidden || !document.hasFocus()) return setTimeout(check, 3000); const fps = n / (e / 1000), lite = root.classList.contains("lite"); if (fps < 22) { good = 0; if (++slow > 3) root.classList.add("lite"); } else { slow = 0; if (lite && fps > 45 && ++good > 1) { root.classList.remove("lite"); good = 0; } } if (lite || slow || performance.now() < 4e4) setTimeout(check, 4000); }; requestAnimationFrame(f); };
+  setTimeout(check, 12000);
   if (seen) begin();
   // let the pause rule cover the new moving parts too
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting))); io.observe($(".bands")); }
