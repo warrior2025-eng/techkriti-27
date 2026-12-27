@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#03130A">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website"><meta property="og:title" content="13 seats, one crew. Take your window."><meta property="og:description" content="FusionX Syndicate at Techkriti'27, IIT Kanpur. Log in, pick your events and join your team."><meta property="og:url" content="https://warrior2025-eng.github.io/techkriti-27/"><meta property="og:image" content="https://warrior2025-eng.github.io/techkriti-27/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A crew page for a student team trip to Techkriti'27 at IIT Kanpur, with the Techkriti'25 aftermovie playing as a full-page background, a green theme, a countdown, a hold-to-ignite reactor, a three-track train game, a crew leaderboard layout, secret missions for each day, an agent personality quiz, trip dates, a summary of what was collected and spent.">
+<meta name="claude:search" content="A crew page for a student team trip to Techkriti'27 at IIT Kanpur, with the Techkriti'25 aftermovie playing as a full-page background, a green theme, a countdown, a hold-to-ignite reactor, a three-track train game, a crew leaderboard layout, secret missions for each day, an agent personality quiz, trip dates, a 3D scroll walk through the crew train, a board of registration last dates and a packing list.">
 <link rel="icon" href="logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -167,17 +167,17 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opac
 .must mark{padding:1px 7px;border-radius:6px;background:#BFE85A;color:#062E22;font-weight:800;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .who{margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(232,236,244,.16);font-size:15px;line-height:1.7}.who b{color:#D3F26F}.who small{display:block;font-size:13px;color:#A9C6B1}
 </style>
-<section class="sum" id="payment">
-  <h2>Payment summary</h2>
-  <div class="tk"><div><h4>Total collected</h4><strong>₹53,900</strong><p>All 13 members have paid in full.</p></div></div>
-  <dl class="led">
-    <div><dt>Meerut members<small>12 members x ₹4,200</small></dt><dd>₹50,400</dd></div>
-    <div><dt>Lucknow member<small>1 member x ₹3,500, registration pass only</small></dt><dd>₹3,500</dd></div>
-    <div><dt>Round trip train fare<small>12 members x ₹517</small></dt><dd>- ₹6,204</dd></div>
-    <div class="fin"><dt>Left for remaining expenses<small>₹53,900 - ₹6,204, for passes, stay, cab, metro and more</small></dt><dd>₹47,696</dd></div>
-  </dl>
-  <p class="who"><b>Techkriti Registration Group Leader:</b> Pranjal<br><b>Crew Captains:</b> Pranjal, Anshika, Aditya<small>Figures as of 26 December 2026</small></p>
-</section>
+<section class="ride3" id="walk" aria-label="Walk through our train">
+<div class="stage"><div class="wbar"><div class="wmap" role="group" aria-label="Coaches"></div><button type="button" class="wskip">Skip the walk</button></div><i class="whint" aria-hidden="true"></i>
+<ol>
+<li><h2>Walk through our train</h2><p>We leave Meerut for IIT Kanpur and reach by the afternoon of 27 January. Scroll to step inside.</p></li>
+<li><h3>Meet the crew</h3><p>12 of us from Meerut and 1 from Lucknow. Every seat on this train has a name.</p><div class="go3"><a class="big" href="#crew">Open Crew HQ</a></div></li>
+<li data-kind="walk"><h3>Events you just play</h3><p>Quizzes, coding and contests. Come with a sharp mind, there is nothing to build.</p><div class="go3"></div></li>
+<li data-kind="prepare"><h3>Events you create for</h3><p>Ideas, business and debates. Prepare your work before the trip.</p><div class="go3"></div></li>
+<li data-kind="build"><h3>Machines you build</h3><p>Robots, cars and drones. Start early, building takes time.</p><div class="go3"></div></li>
+<li><h3>Almost there</h3><p>Last checks, bags ready. The next door opens at IIT Kanpur.</p><div class="go3"><a href="#packing">Pack your bag</a></div></li>
+<li><h3>IIT Kanpur, we are here</h3><p>Four days of Techkriti'27, 28 to 31 January. We go home on the morning of 1 February.</p><div class="go3"><a class="big" href="#crew">Pick your events</a></div></li>
+</ol></div></section>
 
 <style>
 .launch{display:grid;place-items:center;margin:26px 0 0}
@@ -512,7 +512,7 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
 <link rel="stylesheet" href="seats.css?v=1">
 <link rel="stylesheet" href="motion.css?v=2">
 <link rel="stylesheet" href="hq.css?v=6">
-<script src="cool.js?v=16"></script>
+<link rel="stylesheet" href="walk.css?v=1">
 <script src="fx.js?v=20"></script>
 <script src="crazy.js?v=15"></script>
 <script src="clock.js?v=15"></script>
@@ -524,6 +524,8 @@ input:focus,textarea:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(132,2
 <script src="events-data.js?v=2"></script>
 <script src="seats.js?v=1"></script>
 <script src="hq.js?v=9"></script>
-<script src="motion.js?v=2"></script>
-<script src="bg.js?v=10"></script>
+<script src="extras.js?v=1"></script>
+<script src="walk.js?v=1"></script>
+<script src="motion.js?v=3"></script>
+<script src="bg.js?v=11"></script>
 </body></html>
